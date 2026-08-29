@@ -10,8 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AchievementsRouteImport } from './routes/achievements'
 import { Route as LeaderboardRouteImport } from './routes/leaderboard'
 import { Route as PlayRouteImport } from './routes/play'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SkinsRouteImport } from './routes/skins'
 import { Route as StatsRouteImport } from './routes/stats'
 import { Route as ThemesRouteImport } from './routes/themes'
@@ -19,6 +21,11 @@ import { Route as ThemesRouteImport } from './routes/themes'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AchievementsRoute = AchievementsRouteImport.update({
+  id: '/achievements',
+  path: '/achievements',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LeaderboardRoute = LeaderboardRouteImport.update({
@@ -29,6 +36,11 @@ const LeaderboardRoute = LeaderboardRouteImport.update({
 const PlayRoute = PlayRouteImport.update({
   id: '/play',
   path: '/play',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SkinsRoute = SkinsRouteImport.update({
@@ -49,16 +61,20 @@ const ThemesRoute = ThemesRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/achievements': typeof AchievementsRoute
   '/leaderboard': typeof LeaderboardRoute
   '/play': typeof PlayRoute
+  '/settings': typeof SettingsRoute
   '/skins': typeof SkinsRoute
   '/stats': typeof StatsRoute
   '/themes': typeof ThemesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/achievements': typeof AchievementsRoute
   '/leaderboard': typeof LeaderboardRoute
   '/play': typeof PlayRoute
+  '/settings': typeof SettingsRoute
   '/skins': typeof SkinsRoute
   '/stats': typeof StatsRoute
   '/themes': typeof ThemesRoute
@@ -66,22 +82,42 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/achievements': typeof AchievementsRoute
   '/leaderboard': typeof LeaderboardRoute
   '/play': typeof PlayRoute
+  '/settings': typeof SettingsRoute
   '/skins': typeof SkinsRoute
   '/stats': typeof StatsRoute
   '/themes': typeof ThemesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/leaderboard' | '/play' | '/skins' | '/stats' | '/themes'
+  fullPaths:
+    | '/'
+    | '/achievements'
+    | '/leaderboard'
+    | '/play'
+    | '/settings'
+    | '/skins'
+    | '/stats'
+    | '/themes'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/leaderboard' | '/play' | '/skins' | '/stats' | '/themes'
+  to:
+    | '/'
+    | '/achievements'
+    | '/leaderboard'
+    | '/play'
+    | '/settings'
+    | '/skins'
+    | '/stats'
+    | '/themes'
   id:
     | '__root__'
     | '/'
+    | '/achievements'
     | '/leaderboard'
     | '/play'
+    | '/settings'
     | '/skins'
     | '/stats'
     | '/themes'
@@ -89,8 +125,10 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AchievementsRoute: typeof AchievementsRoute
   LeaderboardRoute: typeof LeaderboardRoute
   PlayRoute: typeof PlayRoute
+  SettingsRoute: typeof SettingsRoute
   SkinsRoute: typeof SkinsRoute
   StatsRoute: typeof StatsRoute
   ThemesRoute: typeof ThemesRoute
@@ -105,6 +143,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/achievements': {
+      id: '/achievements'
+      path: '/achievements'
+      fullPath: '/achievements'
+      preLoaderRoute: typeof AchievementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/leaderboard': {
       id: '/leaderboard'
       path: '/leaderboard'
@@ -117,6 +162,13 @@ declare module '@tanstack/react-router' {
       path: '/play'
       fullPath: '/play'
       preLoaderRoute: typeof PlayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/skins': {
@@ -145,8 +197,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AchievementsRoute: AchievementsRoute,
   LeaderboardRoute: LeaderboardRoute,
   PlayRoute: PlayRoute,
+  SettingsRoute: SettingsRoute,
   SkinsRoute: SkinsRoute,
   StatsRoute: StatsRoute,
   ThemesRoute: ThemesRoute,
