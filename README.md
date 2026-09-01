@@ -1,12 +1,12 @@
-# 🐍 SNAKE.exe — Gen Z Snake, Rebuilt
+# Snake Game
 
-## 🚀 Overview
+## Overview
 
-SNAKE.exe is a fully playable, mobile-first reimagining of classic Snake built for the modern web. It is not a mockup or concept page — every system works end-to-end: a real canvas game loop, adaptive difficulty, collectible power-ups, 15 unlockable skins, 8 switchable UI themes, local persistence, achievements, stats, commentary, and a seeded local leaderboard.
+Snake Game is a fully playable, mobile-first reimagining of classic Snake built for the modern web. It is not a mockup or concept page — every system works end-to-end: a real canvas game loop, adaptive difficulty, collectible power-ups, 15 unlockable skins, 8 switchable UI themes, local persistence, achievements, stats, commentary, and a seeded local leaderboard.
 
 Everything is stored in the browser via `localStorage`, so a returning player keeps their profile, high score, unlocked achievements, and history. No backend is required to play, but the architecture is clean enough to drop in a cloud backend later without rewriting the UI.
 
-## 🎯 Why SNAKE.exe?
+## Why Snake Game?
 
 Most browser Snake demos:
 
@@ -25,7 +25,7 @@ SNAKE.exe solves this by treating Snake like a real game product:
 
 > "Snake is simple. Making it feel alive is the hard part."
 
-## 🧠 Capabilities
+## Capabilities
 
 ### Core gameplay
 - Real 21×21 canvas Snake with requestAnimationFrame interpolation
@@ -77,7 +77,7 @@ SNAKE.exe solves this by treating Snake like a real game product:
 - Reduced motion toggle
 - Reset stats and reset customization with confirmation
 
-## 🏗 System Architecture
+## System Architecture
 
 ```text
                          localStorage (the only data store)
@@ -114,7 +114,7 @@ User → Onboarding → Home Dashboard → /play /skins /themes /stats /achievem
 
 Every route renders the same design-token-driven components, so adding a new theme or skin never forks the UI.
 
-## ⚙ Project Structure
+## Project Structure
 
 ```text
 SNAKE.exe/
@@ -166,46 +166,46 @@ SNAKE.exe/
 
 ## 🛠 How It Works
 
-### 1️⃣ Persistence layer (`src/game/storage.ts`)
+### 1️. Persistence layer (`src/game/storage.ts`)
 - Stores a versioned `snakegz.save.v1` blob in `localStorage`
 - Merges defaults on load so new fields do not corrupt old saves
 - Tolerates storage failures and quota errors gracefully
 - `clearSave()` / `emptySave()` / `loadSave()` / `persistSave()` are the only touchpoints
 
-### 2️⃣ Game engine (`src/game/engine.ts`)
+### 2️. Game engine (`src/game/engine.ts`)
 - 21×21 grid; snake is a queue of grid cells
 - Queued direction changes prevent rapid reverse inputs
 - Food and special items spawn on empty cells with weighted probabilities
 - Progressive speed increases as the snake grows
 - Special items expire after a short window so the board stays dynamic
 
-### 3️⃣ Canvas renderer (`src/components/game/SnakeGame.tsx`)
+### 3️. Canvas renderer (`src/components/game/SnakeGame.tsx`)
 - `requestAnimationFrame`-driven interpolation between grid ticks
 - Theme-aware colors pulled from CSS variables
 - Skin rendering uses palette interpolation + glow/style traits
 - Particles and floating score popups on collection
 - Keyboard, swipe, and d-pad event handlers
 
-### 4️⃣ Difficulty recommendation (`src/game/difficulty.ts`)
+### 4️. Difficulty recommendation (`src/game/difficulty.ts`)
 - Analyzes history: games count, recent average, best score, longest survival, trend
 - Picks a starting difficulty and explains the reasoning
 - Manual override is respected; auto mode updates the recommendation after every run
 
-### 5️⃣ Commentary engine (`src/game/commentary.ts`)
+### 5️. Commentary engine (`src/game/commentary.ts`)
 - Categorizes each run based on score, PB, survival, improvement, streak, etc.
 - Picks a phrase from the matching category while avoiding recently used phrases
 - Personalizes output with the player's name
 
-### 6️⃣ Achievements (`src/game/achievements.ts`)
+### 6️. Achievements (`src/game/achievements.ts`)
 - Each achievement defines a predicate over `{ history, latest, totalFood, best }`
 - Unlocks are persisted and announced with sonner toasts + unlock sound
 
-### 7️⃣ Leaderboard (`src/game/leaderboard.ts`)
+### 7️. Leaderboard (`src/game/leaderboard.ts`)
 - Generates deterministic seeded competitors for each scope
 - Merges real player records from local history
 - Highlights the player and computes rank reactions
 
-## 🎮 Example Experience
+## Example Experience
 
 - First launch → animated onboarding asks for your name
 - Home → profile card, high score, adaptive difficulty roast, big Play button
@@ -218,7 +218,7 @@ SNAKE.exe/
 - Leaderboard → tabs with seeded rankings, you highlighted
 - Settings → name, difficulty, controls, sound, music, haptics, reduced motion, reset
 
-## 🧰 Tech Stack
+## Tech Stack
 
 - **Framework:** TanStack Start v1 + React 19 + TypeScript
 - **Router:** TanStack Router (file-based)
@@ -231,7 +231,7 @@ SNAKE.exe/
 - **Toasts:** Sonner
 - **Build:** Vite 7
 
-## ▶ How to Run Locally
+## How to Run Locally
 
 ```sh
 # 1. Install dependencies
@@ -248,44 +248,44 @@ open http://localhost:8080
 
 No API keys, no database setup, no data ingestion. The game is fully self-contained in the browser.
 
-## 🧪 Running the Type Check
+## Running the Type Check
 
 ```sh
 bunx tsgo --noEmit -p tsconfig.json
 # or: npx tsc --noEmit
 ```
 
-## ✅ Shipped
+## Shipped
 
-🐍 Fully playable Snake with canvas rendering, progressive speed, and collision detection  
-🎨 15 skins + 8 complete UI themes, all functional and persistent  
-📱 Mobile-first responsive design with swipe + d-pad controls  
-🧠 Adaptive difficulty recommendation with explanatory roast  
-💬 Modular commentary engine with anti-repetition and player-name personalization  
-🏆 8 persisted achievements with unlock toasts  
-📊 Stats page with history chart and PB tracking  
-🏅 Local-first seeded leaderboard with scope tabs  
-🔊 WebAudio sound effects + optional music and haptics  
-♿ Reduced motion, focus states, keyboard navigation, and non-color indicators  
-🗑️ Reset stats / reset customization with confirmation dialogs  
+- Fully playable Snake with canvas rendering, progressive speed, and collision detection  
+- 15 skins + 8 complete UI themes, all functional and persistent  
+- Mobile-first responsive design with swipe + d-pad controls  
+- Adaptive difficulty recommendation with explanatory roast  
+- Modular commentary engine with anti-repetition and player-name personalization  
+- 8 persisted achievements with unlock toasts  
+- Stats page with history chart and PB tracking  
+- Local-first seeded leaderboard with scope tabs  
+- WebAudio sound effects + optional music and haptics  
+- Reduced motion, focus states, keyboard navigation, and non-color indicators  
+- Reset stats / reset customization with confirmation dialogs  
 
-## ⚠ Current Limitations
+## Current Limitations
 
 - **Local-only persistence** — saves live in the browser's `localStorage`. Clearing site data resets everything. A cloud backend can be wired in later via the existing store seam.
 - **Leaderboard is simulated** — competitors are deterministic seeds blended with the local player. Real multiplayer/cloud leaderboards are a future backend integration.
 - **Audio requires interaction** — browsers block audio until the first user gesture; this is handled by unlocking audio on first tap/click.
 - **Haptics are device-dependent** — only work on devices that expose `navigator.vibrate`.
 
-## 🔮 Planned Improvements (v2)
+## Planned Improvements (v2)
 
-🔁 Cloud save + real leaderboard backend  
-🧠 Multi-turn run history and trend analytics  
-🌍 Shareable score cards / screenshots  
-🎵 More music themes and SFX packs  
-📈 More achievements and daily challenges  
-🌐 PWA offline support  
+- Cloud save + real leaderboard backend  
+- Multi-turn run history and trend analytics  
+- Shareable score cards / screenshots  
+- More music themes and SFX packs  
+- More achievements and daily challenges  
+- PWA offline support  
 
-## 🧠 What This Project Demonstrates
+## What This Project Demonstrates
 
 - Building a polished, responsive browser game with modern React patterns
 - Separating game engine, state, persistence, cosmetics, and UI concerns
@@ -294,11 +294,11 @@ bunx tsgo --noEmit -p tsconfig.json
 - Persisting complex state locally in a versioned, migration-safe format
 - Writing accessible, mobile-first UI with reduced-motion and keyboard support
 
-## 📌 Project Name
+## Project Name
 
-**SNAKE.exe** — Classic Snake, Gen Z attitude, modern web polish.
+**Classic Snake Game**
 
-## 🏁 Acknowledgements
+## Acknowledgements
 
 - The classic Snake game lineage that made this idea timeless
 - TanStack Start / TanStack Router for the modern full-stack React foundation
@@ -306,4 +306,4 @@ bunx tsgo --noEmit -p tsconfig.json
 - Lucide for the icon set
 - Sonner for the toast experience
 
-SNAKE.exe — No thoughts, just snake. 🐍
+Snake Game — No thoughts, just snake. 
