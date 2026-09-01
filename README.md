@@ -297,13 +297,3 @@ bunx tsgo --noEmit -p tsconfig.json
 ## Project Name
 
 **Classic Snake Game**
-
-## Acknowledgements
-
-- The classic Snake game lineage that made this idea timeless
-- TanStack Start / TanStack Router for the modern full-stack React foundation
-- Tailwind CSS and shadcn/ui for the design system primitives
-- Lucide for the icon set
-- Sonner for the toast experience
-
-Snake Game — No thoughts, just snake. 
